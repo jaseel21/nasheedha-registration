@@ -5,6 +5,7 @@ import { CountdownBadge } from "@/components/CountdownBadge";
 import { PaymentQrCard } from "@/components/PaymentQrCard";
 import { PosterModal } from "@/components/PosterModal";
 import { RegistrationForm } from "@/components/RegistrationForm";
+import { ScrollReveal } from "@/components/ScrollReveal";
 import { WhatsappGroupCard } from "@/components/WhatsappGroupCard";
 import { EVENT_CONFIG } from "@/lib/config";
 
@@ -41,7 +42,7 @@ export default function Home() {
       <main className="flex-1">
         {/* Open Centered Landing Banner */}
         <section className="flex min-h-[calc(100svh-65px)] flex-col items-center justify-center border-b border-[#3D1E10] px-4 py-12 sm:px-6">
-          <div className="mx-auto flex max-w-3xl flex-col items-center text-center">
+          <ScrollReveal className="mx-auto flex max-w-3xl flex-col items-center text-center">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#D97736]">
               {EVENT_CONFIG.organizer} · {EVENT_CONFIG.institution}
             </p>
@@ -80,12 +81,13 @@ export default function Home() {
                 <ExternalLink className="h-3.5 w-3.5 opacity-75" />
               </a>
             </div>
-          </div>
+          </ScrollReveal>
         </section>
 
         {/* Program Details & Registration Workspace */}
         <div className="mx-auto max-w-5xl space-y-8 px-4 py-10 sm:px-6 sm:py-12">
           {/* Program Details Section */}
+          <ScrollReveal>
           <section className="rounded-xl border border-[#4A2515] bg-[#261108] p-6 sm:p-8">
             <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#3D1E10] pb-4">
               <div>
@@ -154,6 +156,7 @@ export default function Home() {
               </div>
             </dl>
           </section>
+          </ScrollReveal>
 
           {/* Registration & Payment Section */}
           <section
@@ -161,13 +164,17 @@ export default function Home() {
             className="grid scroll-mt-6 items-start gap-6 lg:grid-cols-12"
           >
             <div className="space-y-6 lg:col-span-5">
-              <PaymentQrCard />
-              <WhatsappGroupCard />
+              <ScrollReveal>
+                <PaymentQrCard />
+              </ScrollReveal>
+              <ScrollReveal delay={120}>
+                <WhatsappGroupCard />
+              </ScrollReveal>
             </div>
 
-            <div className="lg:col-span-7">
+            <ScrollReveal className="lg:col-span-7" delay={160}>
               <RegistrationForm />
-            </div>
+            </ScrollReveal>
           </section>
         </div>
       </main>
