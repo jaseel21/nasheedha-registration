@@ -18,7 +18,7 @@ const notoMalayalam = Noto_Sans_Malayalam({
 });
 
 export const metadata: Metadata = {
-  title: "Akhila Kerala Arabic Nasheed Competition | Noorul Ulama 2026-27",
+  title: "All Kerala Arabic Nasheed Competition | Noorul Ulama 2026-27",
   description:
     "Official online registration portal for അഖില കേരള അറബിക് നഷീദ് മത്സരം organized by Noorul Ulama (NUSA) 2026-27, Jamia Nooriyya Arabiyya Faizabad-Pattikkad.",
 };

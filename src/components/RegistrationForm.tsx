@@ -377,7 +377,7 @@ export function RegistrationForm() {
             required
             value={institutionName}
             onChange={(e) => setInstitutionName(e.target.value)}
-            placeholder="Enter full institution name"
+            placeholder="Enter institution name"
             className="w-full rounded-lg border border-[#4A2515] bg-[#1A0B05] px-3.5 py-2.5 text-sm text-[#FAF5EC] placeholder:text-[#8E735E] focus:border-[#D95B16] focus:outline-none focus:ring-1 focus:ring-[#D95B16]"
           />
         </div>
@@ -549,7 +549,7 @@ export function RegistrationForm() {
               Submitting Registration...
             </>
           ) : (
-            `Submit Registration (${EVENT_CONFIG.feeDisplay})`
+            `Submit Registration `
           )}
         </button>
       </div>

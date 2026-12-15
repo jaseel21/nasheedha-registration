@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { ArrowDown, ExternalLink, MessageCircle } from "lucide-react";
 import { CountdownBadge } from "@/components/CountdownBadge";
 import { PaymentQrCard } from "@/components/PaymentQrCard";
@@ -14,9 +15,13 @@ export default function Home() {
       <header className="border-b border-[#3D1E10] bg-[#1A0B05]">
         <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
           <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#F6E595]/50 bg-[#261108] text-[11px] font-bold tracking-tight text-[#F6E595]">
-              {EVENT_CONFIG.organizationShort}
-            </div>
+            <Image
+              src="/nusa-logo.png"
+              alt={`${EVENT_CONFIG.organizationShort} logo`}
+              width={40}
+              height={40}
+              className="h-10 w-10 shrink-0 rounded-full border border-[#F6E595]/50 object-cover"
+            />
             <div>
               <p className="text-sm font-bold leading-tight text-[#F6E595]">
                 {EVENT_CONFIG.organizer}
@@ -29,12 +34,6 @@ export default function Home() {
 
           <div className="flex items-center gap-3">
             <PosterModal />
-            <Link
-              href="/admin"
-              className="hidden text-xs font-medium text-[#D6BFA9] transition hover:text-[#FAF5EC] sm:inline-block"
-            >
-              Organizer
-            </Link>
           </div>
         </div>
       </header>
@@ -179,12 +178,6 @@ export default function Home() {
           <p>
             {EVENT_CONFIG.organizer} · {EVENT_CONFIG.institution}
           </p>
-          <Link
-            href="/admin"
-            className="font-medium text-[#D6BFA9] hover:text-[#F6E595] hover:underline"
-          >
-            Organizer Portal
-          </Link>
         </div>
       </footer>
     </div>

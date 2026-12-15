@@ -1,4 +1,4 @@
-# Akhila Kerala Arabic Nasheed Competition — Setup Guide
+# All Kerala Arabic Nasheed Competition — Setup Guide
 
 Official registration portal for **അഖില കേരള അറബിക് നഷീദ് മത്സരം** organized by **Noorul Ulama 2026-27 (NUSA), Jamia Nooriyya Arabiyya Faizabad-Pattikkad**.
 

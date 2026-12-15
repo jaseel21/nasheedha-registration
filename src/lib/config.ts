@@ -1,6 +1,6 @@
 export const EVENT_CONFIG = {
   titleMalayalam: "അഖില കേരള അറബിക് നഷീദ് മത്സരം",
-  titleEnglish: "Akhila Kerala Arabic Nasheed Competition",
+  titleEnglish: "All Kerala Arabic Nasheed Competition",
   subtitle: "All Kerala Inter-Institutional Arabic Nasheed Contest",
   organizer: "Noorul Ulama 2026-27",
   organizationShort: "NUSA",

@@ -41,7 +41,7 @@ export function PosterModal({ compact = false }: { compact?: boolean }) {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/poster.jpg"
-              alt="Akhila Kerala Arabic Nasheed Competition Official Poster"
+              alt="All Kerala Arabic Nasheed Competition Official Poster"
               className="max-h-[84vh] w-auto rounded-lg object-contain"
             />
           </div>
