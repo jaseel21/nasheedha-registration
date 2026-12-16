@@ -1,9 +1,16 @@
 "use client";
 
 import { useState } from "react";
+import { createPortal } from "react-dom";
 import { Maximize2, X } from "lucide-react";
 
-export function PosterModal({ compact = false }: { compact?: boolean }) {
+export function PosterModal({
+  compact = false,
+  image = "/poster.jpg",
+}: {
+  compact?: boolean;
+  image?: string;
+}) {
   const [open, setOpen] = useState(false);
 
   return (
@@ -14,14 +21,14 @@ export function PosterModal({ compact = false }: { compact?: boolean }) {
         className={
           compact
             ? "inline-flex items-center gap-1.5 text-xs font-medium text-[#D6BFA9] transition hover:text-[#FAF5EC]"
-            : "inline-flex items-center gap-1.5 rounded-lg border border-[#4A2515] bg-[#261108] px-3 py-1.5 text-xs font-medium text-[#FAF5EC] transition hover:border-[#6B3720] hover:bg-[#31160B]"
+            : "inline-flex w-full items-center justify-center gap-1.5 rounded-lg border border-[#4A2515] bg-[#261108] px-6 py-3.5 text-sm font-medium text-[#FAF5EC] transition hover:border-[#6B3720] hover:bg-[#31160B] sm:flex-1"
         }
       >
         <Maximize2 className="h-3.5 w-3.5 text-[#F6E595]" />
         View Poster
       </button>
 
-      {open && (
+      {open && createPortal(
         <div
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4"
           onClick={() => setOpen(false)}
@@ -40,13 +47,13 @@ export function PosterModal({ compact = false }: { compact?: boolean }) {
             </button>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/poster.jpg"
+              src={image}
               alt="All Kerala Arabic Nasheed Competition Official Poster"
               className="max-h-[84vh] w-auto rounded-lg object-contain"
             />
           </div>
         </div>
-      )}
+      , document.body)}
     </>
   );
 }

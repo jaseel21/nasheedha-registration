@@ -1,6 +1,5 @@
-import Link from "next/link";
 import Image from "next/image";
-import { ArrowDown, ExternalLink, MessageCircle } from "lucide-react";
+import { ArrowDown } from "lucide-react";
 import { CountdownBadge } from "@/components/CountdownBadge";
 import { PaymentQrCard } from "@/components/PaymentQrCard";
 import { PosterModal } from "@/components/PosterModal";
@@ -12,37 +11,17 @@ import { EVENT_CONFIG } from "@/lib/config";
 export default function Home() {
   return (
     <div className="flex min-h-screen flex-col bg-[#1A0B05] text-[#FAF5EC]">
-      {/* Minimal Header */}
-      <header className="border-b border-[#3D1E10] bg-[#1A0B05]">
-        <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-3.5 sm:px-6">
-          <div className="flex items-center gap-3">
+      <main className="flex-1">
+        {/* Open Centered Landing Banner */}
+        <section className="flex min-h-screen flex-col items-center justify-center border-b border-[#3D1E10] px-4 py-12 sm:px-6">
+          <ScrollReveal className="mx-auto flex max-w-3xl flex-col items-center text-center">
             <Image
               src="/nusa-logo.png"
               alt={`${EVENT_CONFIG.organizationShort} logo`}
-              width={40}
-              height={40}
-              className="h-10 w-10 shrink-0 rounded-full border border-[#F6E595]/50 object-cover"
+              width={64}
+              height={64}
+              className="mb-4 h-16 w-16 rounded-full border border-[#F6E595]/50 object-cover"
             />
-            <div>
-              <p className="text-sm font-bold leading-tight text-[#F6E595]">
-                {EVENT_CONFIG.organizer}
-              </p>
-              <p className="text-xs text-[#D6BFA9]">
-                {EVENT_CONFIG.institution}
-              </p>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-3">
-            <PosterModal />
-          </div>
-        </div>
-      </header>
-
-      <main className="flex-1">
-        {/* Open Centered Landing Banner */}
-        <section className="flex min-h-[calc(100svh-65px)] flex-col items-center justify-center border-b border-[#3D1E10] px-4 py-12 sm:px-6">
-          <ScrollReveal className="mx-auto flex max-w-3xl flex-col items-center text-center">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#D97736]">
               {EVENT_CONFIG.organizer} · {EVENT_CONFIG.institution}
             </p>
@@ -61,8 +40,8 @@ export default function Home() {
               {EVENT_CONFIG.titleEnglish}
             </h1>
 
-            {/* Two Primary Action Buttons Under PNG */}
-            <div className="mt-8 flex w-full max-w-md flex-col gap-3 sm:flex-row sm:justify-center">
+            {/* Hero Actions */}
+            <div className="mt-8 flex w-full max-w-3xl flex-col gap-3 sm:flex-row sm:justify-center">
               <a
                 href="#register"
                 className="inline-flex flex-1 items-center justify-center gap-2 rounded-lg bg-[#D95B16] px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-[#C24F11]"
@@ -70,16 +49,7 @@ export default function Home() {
                 Register Now
                 <ArrowDown className="h-4 w-4" />
               </a>
-              <a
-                href={EVENT_CONFIG.whatsappGroupLink}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex flex-1 items-center justify-center gap-2 rounded-lg border border-[#4A2515] bg-[#261108] px-6 py-3.5 text-sm font-semibold text-[#FAF5EC] transition hover:border-emerald-600/60 hover:bg-[#15803D]"
-              >
-                <MessageCircle className="h-4 w-4 text-emerald-400" />
-                Join Group Link
-                <ExternalLink className="h-3.5 w-3.5 opacity-75" />
-              </a>
+              <PosterModal />
             </div>
           </ScrollReveal>
         </section>
@@ -98,7 +68,7 @@ export default function Home() {
                   Prizes, Fee &amp; Schedule
                 </h2>
               </div>
-              <PosterModal compact />
+              <PosterModal compact image="/Details%20Poster.jpeg" />
             </div>
 
             {/* Prizes Strip */}
