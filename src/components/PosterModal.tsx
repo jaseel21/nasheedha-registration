@@ -6,7 +6,7 @@ import { Maximize2, X } from "lucide-react";
 
 export function PosterModal({
   compact = false,
-  image = "/poster.jpg",
+  image = "/poster.jpeg",
 }: {
   compact?: boolean;
   image?: string;

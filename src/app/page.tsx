@@ -3,6 +3,7 @@ import { ArrowDown } from "lucide-react";
 import { CountdownBadge } from "@/components/CountdownBadge";
 import { PaymentQrCard } from "@/components/PaymentQrCard";
 import { PosterModal } from "@/components/PosterModal";
+import { PrizeShowcase } from "@/components/PrizeShowcase";
 import { RegistrationForm } from "@/components/RegistrationForm";
 import { ScrollReveal } from "@/components/ScrollReveal";
 import { WhatsappGroupCard } from "@/components/WhatsappGroupCard";
@@ -13,7 +14,11 @@ export default function Home() {
     <div className="flex min-h-screen flex-col bg-[#1A0B05] text-[#FAF5EC]">
       <main className="flex-1">
         {/* Open Centered Landing Banner */}
-        <section className="flex min-h-screen flex-col items-center justify-center border-b border-[#3D1E10] px-4 py-12 sm:px-6">
+        <section className="relative isolate flex min-h-screen flex-col items-center justify-center overflow-hidden border-b border-[#3D1E10] px-4 py-12 sm:px-6">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[min(90vw,760px)] w-[min(90vw,760px)] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(217,119,54,0.11)_0%,rgba(217,119,54,0.045)_38%,transparent_72%)] blur-2xl"
+          />
           <ScrollReveal className="mx-auto flex max-w-3xl flex-col items-center text-center">
             <Image
               src="/nusa-logo.png"
@@ -56,76 +61,67 @@ export default function Home() {
 
         {/* Program Details & Registration Workspace */}
         <div className="mx-auto max-w-5xl space-y-8 px-4 py-10 sm:px-6 sm:py-12">
+          {/* Prize Cards */}
+          <ScrollReveal>
+            <PrizeShowcase />
+          </ScrollReveal>
+
           {/* Program Details Section */}
           <ScrollReveal>
-          <section className="rounded-xl border border-[#4A2515] bg-[#261108] p-6 sm:p-8">
-            <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#3D1E10] pb-4">
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-wider text-[#D97736]">
-                  Program Details
-                </p>
-                <h2 className="mt-0.5 text-xl font-bold text-[#FAF5EC]">
-                  Prizes, Fee &amp; Schedule
-                </h2>
-              </div>
-              <PosterModal compact image="/Details%20Poster.jpeg" />
-            </div>
-
-            {/* Prizes Strip */}
-            <div className="mt-5 grid divide-y divide-[#3D1E10] rounded-lg border border-[#4A2515] bg-[#1A0B05] sm:grid-cols-3 sm:divide-x sm:divide-y-0">
-              {EVENT_CONFIG.prizes.map((prize) => (
-                <div key={prize.place} className="px-4 py-3.5">
-                  <p className="text-xs font-medium uppercase tracking-wider text-[#D97736]">
-                    {prize.place}
-                  </p>
-                  <p className="mt-1 text-xl font-bold tabular-nums text-[#FAF5EC]">
-                    {prize.amount}
-                  </p>
+            <section className="rounded-xl border border-[#4A2515] bg-[#261108] p-6 sm:p-8">
+                <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[#3D1E10] pb-4">
+                  <div>
+                    <p className="text-xs font-semibold uppercase tracking-wider text-[#D97736]">
+                      Program Details
+                    </p>
+                    <h2 className="mt-0.5 text-xl font-bold text-[#FAF5EC]">
+                      Fee, Deadline &amp; Contacts
+                    </h2>
+                  </div>
+                  <PosterModal compact image="/Details%20Poster.jpeg" />
                 </div>
-              ))}
-            </div>
 
-            {/* Fee, Deadline, and Contacts */}
-            <dl className="mt-6 grid gap-4 border-t border-[#3D1E10] pt-5 sm:grid-cols-3">
-              <div>
-                <dt className="text-xs font-medium uppercase tracking-wider text-[#B89D86]">
-                  Registration Fee
-                </dt>
-                <dd className="mt-1 text-base font-bold tabular-nums text-[#F6E595]">
-                  {EVENT_CONFIG.feeDisplay}
-                </dd>
-              </div>
+                {/* Fee, Deadline, and Contacts */}
+                <dl className="mt-5 grid gap-4 sm:grid-cols-3">
+                  <div>
+                    <dt className="text-xs font-medium uppercase tracking-wider text-[#B89D86]">
+                      Registration Fee
+                    </dt>
+                    <dd className="mt-1 text-base font-bold tabular-nums text-[#F6E595]">
+                      {EVENT_CONFIG.feeDisplay}
+                    </dd>
+                  </div>
 
-              <div>
-                <dt className="text-xs font-medium uppercase tracking-wider text-[#B89D86]">
-                  Dead Line
-                </dt>
-                <dd className="mt-1 text-sm font-semibold text-[#FAF5EC]">
-                  {EVENT_CONFIG.deadlineDisplay}
-                </dd>
-                <dd className="mt-0.5">
-                  <CountdownBadge />
-                </dd>
-              </div>
+                  <div>
+                    <dt className="text-xs font-medium uppercase tracking-wider text-[#B89D86]">
+                      Dead Line
+                    </dt>
+                    <dd className="mt-1 text-sm font-semibold text-[#FAF5EC]">
+                      {EVENT_CONFIG.deadlineDisplay}
+                    </dd>
+                    <dd className="mt-0.5">
+                      <CountdownBadge />
+                    </dd>
+                  </div>
 
-              <div>
-                <dt className="text-xs font-medium uppercase tracking-wider text-[#B89D86]">
-                  For More Details
-                </dt>
-                <dd className="mt-1 flex flex-col gap-0.5 font-mono text-sm font-medium text-[#FAF5EC]">
-                  {EVENT_CONFIG.contacts.map((contact) => (
-                    <a
-                      key={contact.raw}
-                      href={`tel:+${contact.raw}`}
-                      className="hover:text-[#F6E595] hover:underline"
-                    >
-                      {contact.phone}
-                    </a>
-                  ))}
-                </dd>
-              </div>
-            </dl>
-          </section>
+                  <div>
+                    <dt className="text-xs font-medium uppercase tracking-wider text-[#B89D86]">
+                      For More Details
+                    </dt>
+                    <dd className="mt-1 flex flex-col gap-0.5 font-mono text-sm font-medium text-[#FAF5EC]">
+                      {EVENT_CONFIG.contacts.map((contact) => (
+                        <a
+                          key={contact.raw}
+                          href={`tel:+${contact.raw}`}
+                          className="hover:text-[#F6E595] hover:underline"
+                        >
+                          {contact.phone}
+                        </a>
+                      ))}
+                    </dd>
+                  </div>
+                </dl>
+            </section>
           </ScrollReveal>
 
           {/* Registration & Payment Section */}

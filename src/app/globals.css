@@ -26,6 +26,38 @@ body {
   font-family: var(--font-malayalam), var(--font-jakarta), sans-serif;
 }
 
+.prize-card {
+  transform: perspective(900px) rotateX(4deg);
+  transform-style: preserve-3d;
+  box-shadow:
+    0 16px 26px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  transition: transform 350ms ease, box-shadow 350ms ease;
+}
+
+.prize-card-featured {
+  transform: perspective(900px) rotateX(4deg);
+}
+
+@media (min-width: 640px) {
+  .prize-card-featured {
+    transform: perspective(900px) rotateX(4deg) scale(1.05);
+  }
+}
+
+@media (hover: hover) and (min-width: 640px) {
+  .prize-card:hover {
+    transform: perspective(900px) rotateX(0deg) translateY(-6px) translateZ(8px);
+    box-shadow:
+      0 24px 34px rgba(0, 0, 0, 0.36),
+      inset 0 1px 0 rgba(255, 255, 255, 0.24);
+  }
+
+  .prize-card-featured:hover {
+    transform: perspective(900px) rotateX(0deg) translateY(-6px) translateZ(8px) scale(1.08);
+  }
+}
+
 .scroll-reveal {
   transition:
     opacity 650ms ease,
