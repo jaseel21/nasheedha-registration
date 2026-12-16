@@ -62,9 +62,7 @@ export default function Home() {
         {/* Program Details & Registration Workspace */}
         <div className="mx-auto max-w-5xl space-y-8 px-4 py-10 sm:px-6 sm:py-12">
           {/* Prize Cards */}
-          <ScrollReveal>
-            <PrizeShowcase />
-          </ScrollReveal>
+          <PrizeShowcase />
 
           {/* Program Details Section */}
           <ScrollReveal>
@@ -129,16 +127,16 @@ export default function Home() {
             id="register"
             className="grid scroll-mt-6 items-start gap-6 lg:grid-cols-12"
           >
-            <div className="space-y-6 lg:col-span-5">
-              <ScrollReveal>
+            <div className="contents lg:col-span-5 lg:block lg:space-y-6">
+              <ScrollReveal className="order-1 lg:order-none">
                 <PaymentQrCard />
               </ScrollReveal>
-              <ScrollReveal delay={120}>
+              <ScrollReveal className="order-3 lg:order-none" delay={120}>
                 <WhatsappGroupCard />
               </ScrollReveal>
             </div>
 
-            <ScrollReveal className="lg:col-span-7" delay={160}>
+            <ScrollReveal className="order-2 lg:order-none lg:col-span-7" delay={160}>
               <RegistrationForm />
             </ScrollReveal>
           </section>
